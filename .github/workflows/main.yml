@@ -48,9 +48,9 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment: production
+    environment: PRODUCTION          # must match the environment name; its secrets are only visible here
     permissions:
-      id-token: write      # required for OIDC
+      id-token: write                # required for OIDC
       contents: read
     steps:
       - uses: actions/download-artifact@v4
@@ -60,8 +60,8 @@ jobs:
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Sync to S3
-        run: aws s3 sync html s3://${{ vars.S3_BUCKET }} --delete
+        run: aws s3 sync html "s3://${{ secrets.S3_BUCKET }}" --delete
