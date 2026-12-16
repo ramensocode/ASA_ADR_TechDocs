@@ -1,0 +1,5 @@
+sphinx
+sphinxcontrib-spelling
+pyenchant
+furo
+myst-parser
