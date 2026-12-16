@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ["docs/**", ".github/workflows/docs.yml"]
   pull_request:
-    paths: ["docs/**"]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -48,9 +48,9 @@ jobs:
     needs: build
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    environment: PRODUCTION          # must match the environment name; its secrets are only visible here
+    environment: PRODUCTION # environment secrets are only available to jobs that name it
     permissions:
-      id-token: write                # required for OIDC
+      id-token: write # required for OIDC
       contents: read
     steps:
       - uses: actions/download-artifact@v4
